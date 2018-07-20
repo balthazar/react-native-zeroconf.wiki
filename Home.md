@@ -25,3 +25,12 @@ In case you don't like rnpm, here are the steps to manually install this utility
  - In your app's `MainActivity.java` file, include this line as part of the `ReactInstanceManager.builder()` lines.
 
     `.addPackage(new ZeroconfReactPackage())`
+
+####### RN <= 0.44
+ -  Add this to the includes in your app's `MainActivity.java` file:
+
+    `import com.balthazargronon.RCTZeroconf.ZeroconfReactPackage;`
+
+ - And include this line as part of the `getPackages()` method:
+
+    `new ZeroconfReactPackage()`
