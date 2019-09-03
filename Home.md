@@ -8,6 +8,9 @@ In case you don't like rnpm, here are the steps to manually install this utility
  - Go to your *Build Phases*, under *Link Binary with Libraries*, add `libRNZeroconf.a`
  - Click on the `RNZeroconf.xcodeproj` in the `Libraries` folder, search *Header Search Paths* and add `$(SRCROOT)/../../react-native/React` if it's not.
 
+###### iOS >= 0.60.0
+ - Click on the `RNZeroconf.xcodeproj` in the `Libraries` folder, search *Header Search Paths* and add `${SRCROOT}/../../../ios/Pods/Headers/Public/React-Core`.
+
 ###### Android
 
  - Add the following line to the bottom of your project's `settings.gradle` file.
