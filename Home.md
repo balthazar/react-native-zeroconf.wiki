@@ -1,39 +1,48 @@
-##### Manual Install
+# react-native-zeroconf
 
-In case you don't like rnpm, here are the steps to manually install this utility.
+Discover and publish network services on the local network with Zeroconf (Bonjour, Avahi, mDNS) from React Native, on iOS, macOS, tvOS and Android.
 
-###### iOS
+```javascript
+import Zeroconf from 'react-native-zeroconf'
 
- - Right click on the `Libraries` folder in XCode, and add `RNZeroconf.xcodeproj`
- - Go to your *Build Phases*, under *Link Binary with Libraries*, add `libRNZeroconf.a`
- - Click on the `RNZeroconf.xcodeproj` in the `Libraries` folder, search *Header Search Paths* and add `$(SRCROOT)/../../react-native/React` if it's not.
+const zeroconf = new Zeroconf()
+zeroconf.on('resolved', service => console.log(service.name, service.addresses, service.port))
+zeroconf.scan({ type: 'http' })
+```
 
-###### iOS >= 0.60.0
- - Click on the `RNZeroconf.xcodeproj` in the `Libraries` folder, search *Header Search Paths* and add `${SRCROOT}/../../../ios/Pods/Headers/Public/React-Core`.
+> **Documentation for 0.16.** This wiki describes the 0.16 API (options objects, promises, structured errors). Coming from 0.15 or earlier? Read the [Migration Guide](Migration-Guide).
 
-###### Android
+## Start here
 
- - Add the following line to the bottom of your project's `settings.gradle` file.
+| If you want to... | Read |
+| --- | --- |
+| Add the library to a React Native or Expo app | [Installation](Installation) |
+| Configure `Info.plist`, Local Network access and Android permissions | [Permissions and Setup](Permissions-and-Setup) |
+| Scan for services and read what they resolve to | [Scanning](Scanning) |
+| Advertise your own services and TXT records | [Publishing](Publishing) |
+| Use the `useZeroconf` hook and clean up in components | [React Integration](React-Integration) |
+| Tell errors apart and react to them | [Error Handling](Error-Handling) |
+| Look up a method, option, event or error code | [API Reference](API-Reference) |
+| Choose between `NSD` and `DNSSD` on Android | [Android Implementations](Android-Implementations) |
+| Test on the Android emulator | [Android Emulator](Android-Emulator) |
+| Fix "nothing is found", `-65555` / `-65570`, Expo Go crashes... | [Troubleshooting and FAQ](Troubleshooting-and-FAQ) |
+| Upgrade from 0.15 | [Migration Guide](Migration-Guide) |
+| Check what each platform supports | [Platform Support](Platform-Support) |
+| Build the library and the example app | [Contributing](Contributing) |
 
-    `project(':react-native-zeroconf').projectDir = new File(settingsDir, '../node_modules/react-native-zeroconf/android')`
+## At a glance
 
- - Change the `include` line of your project's `settings.gradle` to include the `:react-native-zeroconf` project.
+- **React hook**: `useZeroconf()` scans while a component is mounted and returns the resolved services.
+- **Discovery**: `scan()` emits `found`, then `resolved` with host, port, addresses (IPv4 first) and TXT records.
+- **Multiple scans**: each `Zeroconf` instance (and each `useZeroconf` hook) runs its own scan, so several service types can be browsed at once.
+- **Publishing**: `publishService()` returns a promise with the service as advertised (its name can be renamed on conflict).
+- **Structured errors**: every error carries `code`, `domain` and, when relevant, `serviceName`.
+- **iOS Local Network permission**: `checkLocalNetworkAccess()` tells you whether the user denied access.
+- **Two Android backends**: the system `NsdManager` (`NSD`, default) or an embedded mDNSResponder (`DNSSD`).
+- **TypeScript**: type definitions ship with the package.
 
-    `include ':react-native-zeroconf', ':app'`
+## Links
 
- - Open your app's `build.gradle` file and add the following line to the `dependencies` block.
-
-    `compile project(":react-native-zeroconf")`
-
- - In your app's `MainActivity.java` file, include this line as part of the `ReactInstanceManager.builder()` lines.
-
-    `.addPackage(new ZeroconfReactPackage())`
-
-###### Android (RN <= 0.44)
- -  Add this to the includes in your app's `MainActivity.java` file:
-
-    `import com.balthazargronon.RCTZeroconf.ZeroconfReactPackage;`
-
- - And include this line as part of the `getPackages()` method:
-
-    `new ZeroconfReactPackage()`
+- [Repository and README](https://github.com/balthazar/react-native-zeroconf)
+- [Issues](https://github.com/balthazar/react-native-zeroconf/issues)
+- [npm](https://www.npmjs.com/package/react-native-zeroconf)
