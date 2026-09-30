@@ -10,7 +10,7 @@ zeroconf.on('resolved', service => console.log(service.name, service.addresses, 
 zeroconf.scan({ type: 'http' })
 ```
 
-> **Documentation for 0.16.** This wiki describes the 0.16 API (options objects, promises, structured errors). Coming from 0.15 or earlier? Read the [Migration Guide](Migration-Guide).
+> **Documentation for 0.16.** These docs describe the 0.16 API (options objects, promises, structured errors). Coming from 0.15 or earlier? Read the [Migration Guide](Migration-Guide).
 
 ## Start here
 

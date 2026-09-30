@@ -53,7 +53,15 @@ cd example/android
 - Useful tools on a Mac: `dns-sd -B _http._tcp` to browse, `dns-sd -R "Test" _http._tcp local 8080 path=/` to publish a test service.
 - For Android changes, test both `implType: 'NSD'` and `'DNSSD'`, and if possible Android 14+ and an older version (the `NSD` code paths differ).
 
+## Documentation
+
+The documentation lives in `docs/` as Markdown. It is published at [zeroconf.balthazar.dev](https://zeroconf.balthazar.dev) and copied to the GitHub wiki as a backup.
+
+- Preview the site: `python3 website/build.py docs website/dist/index.html`, then open `website/dist/index.html` through any static server.
+- Deploy the site: `website/deploy.sh` (needs access to the cluster).
+- Update the wiki backup: `website/sync-wiki.sh`.
+
 ## Pull requests
 
-- Keep `README.md`, `index.d.ts` and this wiki consistent with API changes.
+- Keep `README.md`, `index.d.ts` and `docs/` consistent with API changes.
 - Describe the platforms and OS versions you tested on.
